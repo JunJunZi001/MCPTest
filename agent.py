@@ -79,6 +79,7 @@ def build_tool_prompt(user_prompt, tools):
 {chr(10).join(tool_lines)}
 用户如果要求两数相加，必须调用 add 工具。
 用户如果要求两数相乘，必须调用 multiply 工具。
+用户如果要求三个或三个以上数字连乘，必须调用 multiply_many 工具。
 不要自己心算，不要直接给计算结果。
 
 你只能返回 JSON，不要返回 Markdown，不要返回解释。
@@ -89,8 +90,14 @@ def build_tool_prompt(user_prompt, tools):
 或者：
 {{"tool": "multiply", "arguments": {{"a": 3, "b": 4}}}}
 
+或者：
+{{"tool": "multiply_many", "arguments": {{"numbers": [2, 3, 4]}}}}
+
 例如用户问“二乘二是多少”，你必须返回：
 {{"tool": "multiply", "arguments": {{"a": 2, "b": 2}}}}
+
+例如用户问“2x3x4是多少”，你必须返回：
+{{"tool": "multiply_many", "arguments": {{"numbers": [2, 3, 4]}}}}
 
 用户问题：{user_prompt}
 """.strip()
